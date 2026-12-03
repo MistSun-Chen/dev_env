@@ -143,6 +143,8 @@ for f in MesloLGSNerdFont-Regular.ttf MesloLGSNerdFont-Bold.ttf \
   MesloLGSNerdFont-Italic.ttf MesloLGSNerdFont-BoldItalic.ttf; do
   [[ -f "$TMP_HOME/Library/Fonts/$f" ]] || { cat "$INSTALL_LOG" >&2; die "字体未安装：$f"; }
 done
+[[ -f "$TMP_XDG/ghostty/themes/Catppuccin Mocha" ]] \
+  || { cat "$INSTALL_LOG" >&2; die "Ghostty Catppuccin 主题未部署"; }
 case "$(readlink "$TMP_HOME/.zshrc")" in "$CONFIG_ROOT"/*) ;; *) die ".zshrc 未指向稳定副本" ;; esac
 case "$(readlink "$TMP_XDG/nvim")" in "$CONFIG_ROOT"/*) ;; *) die "nvim 配置未指向稳定副本" ;; esac
 case "$(readlink "$TMP_XDG/tmux/tmux.conf")" in "$CONFIG_ROOT"/*) ;; *) die "tmux 配置未指向稳定副本" ;; esac

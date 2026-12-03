@@ -265,9 +265,17 @@ dev_env_deploy_ghostty_config() {
   local shell_dir="$1"
   local xdg_config_home="${2:-${XDG_CONFIG_HOME:-$HOME/.config}}"
   local src="$shell_dir/terminal/ghostty/config"
+  local theme_src="$shell_dir/terminal/ghostty/themes/Catppuccin Mocha"
 
   if [[ -f "$src" ]]; then
     dev_env_link_path "$src" "$xdg_config_home/ghostty/config" "Ghostty 配置"
+  fi
+
+  # Ghostty 的 macOS 包通常自带主题，但 Linux/GTK 构建不一定有；
+  # 把主题文件也部署到用户配置目录，保证 theme = "Catppuccin Mocha" 可用。
+  if [[ -f "$theme_src" ]]; then
+    install -d "$xdg_config_home/ghostty/themes"
+    install -m 644 "$theme_src" "$xdg_config_home/ghostty/themes/Catppuccin Mocha"
   fi
 }
 

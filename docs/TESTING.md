@@ -355,6 +355,7 @@ esac
 
 - markview 按状态色渲染：`[ ]` 灰色待办、`[/]` 蓝色进行中、`[~]` 橙色搁置、`[>]` 橙色 forwarded/deferred、`[-]` 红色取消/阻塞、`[x]` 绿色完成、`[!]` 紫色重要/警告；`tests/nvim-plugins-smoke.sh` 断言七个图标和 `[!]` 紫色，`tests/nvim-mermaid-ascii-smoke.sh` 通过；
 - Ghostty 字体家族改为安装器实际安装的 `MesloLGS Nerd Font`；`ghostty +validate-config` 和 `+show-face` 确认五个图标来自该字体；
+- 为不带内置主题的 Linux/GTK Ghostty 增加 `Catppuccin Mocha` 主题文件，安装器部署到 `~/.config/ghostty/themes`；
 - `tests/theme-assets-smoke.sh`、`tests/macos-offline-installer-safety-smoke.sh` 通过；Ubuntu 24.04 离线 Docker 测试通过，断言四个 Meslo TTF 安装；
 - 覆盖 macOS 与 Ubuntu 24.04；Windows 安装器仍未实现，未纳入本次验证。
 
