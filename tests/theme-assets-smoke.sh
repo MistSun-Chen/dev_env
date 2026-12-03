@@ -16,6 +16,7 @@ for f in \
   "$TERMINAL_DIR/README.md" \
   "$TERMINAL_DIR/iterm2/Catppuccin Mocha.itermcolors" \
   "$TERMINAL_DIR/apple-terminal/Catppuccin Mocha.terminal" \
+  "$TERMINAL_DIR/ghostty/config" \
   "$TERMINAL_DIR/kitty/mocha.conf" \
   "$TERMINAL_DIR/wezterm/catppuccin-mocha.toml" \
   "$TERMINAL_DIR/alacritty/catppuccin-mocha.toml" \
@@ -41,6 +42,9 @@ PY
 fi
 
 python3 -m json.tool "$TERMINAL_DIR/vscode/settings.json" >/dev/null
+
+grep -q '^font-family = "MesloLGS Nerd Font"$' "$TERMINAL_DIR/ghostty/config" \
+  || die "Ghostty 字体家族不是安装器安装的 MesloLGS Nerd Font"
 
 grep -q '#1e1e2e' "$TERMINAL_DIR/kitty/mocha.conf"
 grep -q '#1e1e2e' "$TERMINAL_DIR/wezterm/catppuccin-mocha.toml"

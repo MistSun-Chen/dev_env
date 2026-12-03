@@ -16,6 +16,7 @@ it in the offline bundle. Installation targets:
 - macOS: `~/Library/Fonts`
 - Linux: `~/.local/share/fonts` followed by `fc-cache -f`
 
-The terminal profile still needs the font selected manually. The font family
-name may appear as `MesloLGS Nerd Font` or a variant such as
-`MesloLGS NF`; use the name shown by the terminal's font picker.
+The terminal profile still needs the font selected manually. The installed
+family is `MesloLGS Nerd Font`. Some older Meslo packages expose
+`MesloLGS NF`; that is a different font family, so use the name shown by the
+terminal's font picker.

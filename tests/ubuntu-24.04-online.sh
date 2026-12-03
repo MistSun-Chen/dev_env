@@ -43,6 +43,10 @@ docker run --rm \
     bash /tmp/work/platforms/linux/ubuntu/24.04/install.sh --allow-root --lsp python,bash
     test -x /root/.local/bin/2clip
     test -x /root/.local/bin/mermaid-ascii
+    for f in MesloLGSNerdFont-Regular.ttf MesloLGSNerdFont-Bold.ttf \
+      MesloLGSNerdFont-Italic.ttf MesloLGSNerdFont-BoldItalic.ttf; do
+      test -f "/root/.local/share/fonts/$f"
+    done
     /root/.local/bin/mermaid-ascii --help >/dev/null
     expected_osc="$(printf "\033]52;c;"; printf "hello" | base64 | tr -d "\n"; printf "\a")"
     test "$(printf "hello" | /root/.local/bin/2clip)" = "$expected_osc"

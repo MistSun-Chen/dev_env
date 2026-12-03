@@ -139,6 +139,10 @@ CONFIG_ROOT="$(cd "$TMP_HOME/.local/share/dev_env/config" && pwd -P)"
 [[ -f "$CONFIG_ROOT/shell/zshrc" ]] || { cat "$INSTALL_LOG" >&2; die "缺少稳定 shell 配置"; }
 [[ -x "$TMP_HOME/.local/bin/2clip" ]] || { cat "$INSTALL_LOG" >&2; die "2clip 未安装"; }
 [[ -x "$TMP_HOME/.local/bin/mermaid-ascii" ]] || { cat "$INSTALL_LOG" >&2; die "mermaid-ascii 未安装"; }
+for f in MesloLGSNerdFont-Regular.ttf MesloLGSNerdFont-Bold.ttf \
+  MesloLGSNerdFont-Italic.ttf MesloLGSNerdFont-BoldItalic.ttf; do
+  [[ -f "$TMP_HOME/Library/Fonts/$f" ]] || { cat "$INSTALL_LOG" >&2; die "字体未安装：$f"; }
+done
 case "$(readlink "$TMP_HOME/.zshrc")" in "$CONFIG_ROOT"/*) ;; *) die ".zshrc 未指向稳定副本" ;; esac
 case "$(readlink "$TMP_XDG/nvim")" in "$CONFIG_ROOT"/*) ;; *) die "nvim 配置未指向稳定副本" ;; esac
 case "$(readlink "$TMP_XDG/tmux/tmux.conf")" in "$CONFIG_ROOT"/*) ;; *) die "tmux 配置未指向稳定副本" ;; esac
