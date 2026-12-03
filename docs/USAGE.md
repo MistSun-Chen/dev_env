@@ -724,6 +724,8 @@ chsh -s "$(command -v zsh)"
 ### 10.2 shell
 
 - `~/.zshrc` 链接到 `dev_env/shell/zshrc`。
+- 命令行光标：`Ctrl-A` / `Ctrl-E` 到行首/行尾；终端支持时也可用 `Home` / `End`
+  （Mac 笔记本 `Fn+←` / `Fn+→`）。
 - 复制到系统剪贴板：`2clip`（安装到 `~/.local/bin/2clip`），例如
   `printf '%s' text | 2clip`、`realpath <file> | 2clip`、`2clip -c '...'`。
 - `2clip` 始终走 OSC 52，本地 macOS 也不再回退 `pbcopy`；Neovim 的剪贴板策略不变。

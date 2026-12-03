@@ -100,6 +100,10 @@ alias ll >/dev/null || { print -u2 'll alias missing'; exit 1; }
 [[ -n "${DEV_ENV_SHELL_DIR:-}" ]] || { print -u2 'DEV_ENV_SHELL_DIR empty'; exit 1; }
 [[ -n "${functions[_zsh_autosuggest_start]:-}" ]] || { print -u2 'autosuggestions missing'; exit 1; }
 [[ -n "${functions[_zsh_highlight]:-}" ]] || { print -u2 'syntax-highlighting missing'; exit 1; }
+for km in viins emacs; do
+  [[ "$(bindkey -M "$km" '^A')" == *beginning-of-line* ]] || { print -u2 "Ctrl-A binding missing in $km"; exit 1; }
+  [[ "$(bindkey -M "$km" '^E')" == *end-of-line* ]] || { print -u2 "Ctrl-E binding missing in $km"; exit 1; }
+done
 [[ "$(bindkey '^[[1;3D')" == *backward-word* ]] || { print -u2 'Option+Left binding missing'; exit 1; }
 [[ "$(bindkey '^[[1;3C')" == *forward-word* ]] || { print -u2 'Option+Right binding missing'; exit 1; }
 print "PROMPT_OK=${PROMPT}"

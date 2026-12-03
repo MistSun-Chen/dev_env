@@ -36,6 +36,14 @@ bindkey '^[[A' up-line-or-history
 bindkey '^[[B' down-line-or-history
 bindkey '^R' history-incremental-search-backward
 
+# line navigation
+# macOS zsh may start in vi insert mode, where Ctrl-A/Ctrl-E are self-insert.
+# Bind both keymaps so the keys keep working if ~/.zshrc.local switches modes.
+bindkey -M viins '^A' beginning-of-line
+bindkey -M viins '^E' end-of-line
+bindkey -M emacs '^A' beginning-of-line
+bindkey -M emacs '^E' end-of-line
+
 # word navigation
 # iTerm2 with "Option Key Sends: Normal" sends CSI 1;3D / CSI 1;3C.
 # Ctrl+Left/Right uses CSI 1;5D / CSI 1;5C; Esc+b/f covers terminals

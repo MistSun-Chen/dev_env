@@ -77,6 +77,19 @@ chsh -s "$(command -v zsh)"
 未改默认 shell 时，tmux pane 仍会启动 bash；可以先在终端 profile 里把
 启动命令设为 `zsh`，确认无误后再 `chsh`。
 
+## 命令行光标移动
+
+`options.zsh` 显式绑定了 readline 风格的行首/行尾键，避免 macOS zsh
+可能默认进入 vi insert keymap 时 `Ctrl-A`/`Ctrl-E` 变成普通字符：
+
+| 目标 | 按键 |
+|---|---|
+| 行首 | `Ctrl-A`；终端支持时也可用 `Home`（Mac 笔记本 `Fn+←`） |
+| 行尾 | `Ctrl-E`；终端支持时也可用 `End`（Mac 笔记本 `Fn+→`） |
+| 上一个词 / 下一个词 | `Alt+←` / `Alt+→`，或 `Ctrl+←` / `Ctrl+→` |
+
+vi command 模式下仍可用 `0` / `$` 到行首/行尾，`I` / `A` 在行首/行尾插入。
+
 ## 常用 alias
 
 - `vim` / `vi` / `v` → `nvim`
