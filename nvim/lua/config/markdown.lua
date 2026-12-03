@@ -44,6 +44,18 @@ local function table_config()
   }
 end
 
+-- `[!]` 用紫色警告色；按 Catppuccin 的深色/浅色背景分别取 mauve。
+-- ColorScheme 之后重新设置，避免切换主题时被配色插件清掉。
+local function set_checkbox_important_hl()
+  local fg = vim.o.background == 'light' and '#8839ef' or '#cba6f7'
+  vim.api.nvim_set_hl(0, 'DevEnvCheckboxImportant', { fg = fg, bold = true })
+end
+set_checkbox_important_hl()
+vim.api.nvim_create_autocmd('ColorScheme', {
+  group = vim.api.nvim_create_augroup('dev_env_markdown_hl', { clear = true }),
+  callback = set_checkbox_important_hl,
+})
+
 -- max_buf_lines 在不同版本可能改名；失败时退回默认配置。
 local configured = pcall(markview.setup, {
   preview = {
@@ -52,6 +64,30 @@ local configured = pcall(markview.setup, {
   },
   markdown = {
     tables = table_config(),
+  },
+  markdown_inline = {
+    -- 按“状态色”而不是 Obsidian 默认图标来统一：
+    --   灰=待办，蓝=进行中，橙=搁置/转发，红=取消/阻塞，绿=完成，紫=重要/警告。
+    -- `[~]` 没有统一标准，这里按 on hold 处理；`[>]` 常见含义是 forwarded/deferred。
+    -- 原始 Markdown 不变，只是预览层替换。
+    checkboxes = {
+      enable = true,
+      unchecked = {
+        text = '󰄱',
+        hl = 'MarkviewPalette0Fg',
+        scope_hl = 'MarkviewPalette0Fg',
+      },
+      checked = {
+        text = '󰗠',
+        hl = 'MarkviewCheckboxChecked',
+        scope_hl = 'MarkviewCheckboxChecked',
+      },
+      ['/'] = { text = '󱎖', hl = 'MarkviewPalette5Fg' },
+      ['~'] = { text = '󰏤', hl = 'MarkviewCheckboxPending' },
+      ['>'] = { text = '', hl = 'MarkviewCheckboxPending' },
+      ['-'] = { text = '󰅖', hl = 'MarkviewCheckboxUnchecked', scope_hl = 'MarkviewCheckboxStriked' },
+      ['!'] = { text = '', hl = 'DevEnvCheckboxImportant' },
+    },
   },
 })
 if not configured then

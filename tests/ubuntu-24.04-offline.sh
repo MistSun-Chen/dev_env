@@ -84,6 +84,11 @@ docker run --rm --network none \
     bash /bundle/install.sh --allow-root
     test -x /root/.local/bin/2clip
     test -x /root/.local/bin/mermaid-ascii
+    for f in MesloLGSNerdFont-Regular.ttf MesloLGSNerdFont-Bold.ttf \
+      MesloLGSNerdFont-Italic.ttf MesloLGSNerdFont-BoldItalic.ttf; do
+      test -f "/root/.local/share/fonts/$f"
+    done
+    test -f "/root/.config/ghostty/themes/Catppuccin Mocha"
     /root/.local/bin/mermaid-ascii --help >/dev/null
     expected_osc="$(printf "\033]52;c;"; printf "hello" | base64 | tr -d "\n"; printf "\a")"
     test "$(printf "hello" | /root/.local/bin/2clip)" = "$expected_osc"

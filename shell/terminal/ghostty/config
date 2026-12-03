@@ -6,9 +6,10 @@
 #
 # 验证：ghostty +validate-config
 
-# 与 dev_env 的配色/字体保持一致：Catppuccin Mocha + MesloLGS NF 14。
+# 与 dev_env 的配色/字体保持一致：Catppuccin Mocha + MesloLGS Nerd Font 14。
+# 使用安装器实际安装的字体家族名；不要写成旧包常见的 "MesloLGS NF"。
 theme = "Catppuccin Mocha"
-font-family = "MesloLGS NF"
+font-family = "MesloLGS Nerd Font"
 font-size = 14
 
 # 窗口留白和默认尺寸；比 80x25 更适合看 RELEASE.md 这类长文。

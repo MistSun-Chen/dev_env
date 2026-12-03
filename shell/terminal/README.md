@@ -15,8 +15,8 @@ It does **not** modify terminal preferences automatically, with one exception:
 
 dev_env 管理的文件：[`ghostty/config`](./ghostty/config)。
 
-- 主题：Ghostty 内置的 `Catppuccin Mocha`；
-- 字体：`MesloLGS NF` 14（与 iTerm2 配置一致）；
+- 主题：`Catppuccin Mocha`；dev_env 同时部署主题文件，兼容不带内置主题的 Linux/GTK 构建；
+- 字体：`MesloLGS Nerd Font` 14（dev_env 安装的 Nerd Fonts 3.5.1 字体家族）；
 - 窗口：120×38、8px 留白；
 - 剪贴板：允许写入、读取保持询问（`ask`），配合 nvim 的 OSC 52 和 tmux 的 `set-clipboard`；
 - SSH：启用 `ssh-env` / `ssh-terminfo`。从 Ghostty 里执行 `ssh` 时会自动在远端安装
@@ -140,4 +140,5 @@ The Nerd Font is installed by the platform installer:
 - macOS: `~/Library/Fonts`
 - Linux: `~/.local/share/fonts` + `fc-cache -f`
 
-The terminal profile still needs the font selected manually.
+The installed family is `MesloLGS Nerd Font`; the Ghostty config already uses
+that exact name. Other terminal profiles still need the font selected manually.

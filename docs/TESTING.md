@@ -38,7 +38,7 @@ bash tests/ubuntu-24.04-online.sh
 1. 启动 `ubuntu:24.04` 容器；
 2. 把仓库只读挂载到 `/work`，在容器内复制到可写的 `/tmp/work`；
 3. 执行 `install.sh --allow-root`，安装工具、插件和 parser；
-4. 检查 Neovim、tmux、zsh、Starship、rg、fd、fzf、git、tree-sitter、mermaid-ascii 版本，并加载配置；
+4. 检查 Neovim、tmux、zsh、Starship、rg、fd、fzf、git、tree-sitter、mermaid-ascii 版本，确认 Meslo Nerd Font 已安装，并加载配置；
 5. 检查 `~/.zshrc`、`~/.config/tmux/tmux.conf` 链接、`~/.zshrc.local` 权限，以及 tmux 私有 socket 键位。
 
 ### 2.3 离线安装测试
@@ -53,7 +53,7 @@ bash tests/ubuntu-24.04-offline.sh
 2. 把离线包生成到宿主机临时目录；
 3. 启动 `--network none` 的全新 `ubuntu:24.04`；
 4. 执行离线包的 `install.sh --allow-root`，安装插件和预编译 parser；
-5. 检查版本、`mermaid-ascii`、稳定配置副本（`~/.local/share/dev_env/config`）、配置链接、tmux 私有 socket；
+5. 检查版本、`mermaid-ascii`、Meslo Nerd Font 文件、稳定配置副本（`~/.local/share/dev_env/config`）、配置链接、tmux 私有 socket；
 6. 再执行一次 `--skip-config`，确认已有 Neovim 插件和 `latex.so` 未被删除；
 7. 清理临时目录。
 
@@ -350,6 +350,14 @@ esac
 - 远程 `user@<host>` 执行 `install-lsp.sh --components python,bash` 通过，headless Neovim 验证 `pyright` / `bashls` 均 attach（`clients=1`）；
 - 远程 clangd 尚未安装：sudo 需要密码，留给用户执行 `install-lsp.sh --components cpp` 或 `sudo apt install clangd`；
 - `tests/ubuntu-24.04-online.sh` 改为 `--lsp python,bash` 并断言 wrapper 和版本；本次未重跑完整 Docker 在线测试。
+
+2026-12-03 Markdown 复选框与 Nerd Font 一致性：
+
+- markview 按状态色渲染：`[ ]` 灰色待办、`[/]` 蓝色进行中、`[~]` 橙色搁置、`[>]` 橙色 forwarded/deferred、`[-]` 红色取消/阻塞、`[x]` 绿色完成、`[!]` 紫色重要/警告；`tests/nvim-plugins-smoke.sh` 断言七个图标和 `[!]` 紫色，`tests/nvim-mermaid-ascii-smoke.sh` 通过；
+- Ghostty 字体家族改为安装器实际安装的 `MesloLGS Nerd Font`；`ghostty +validate-config` 和 `+show-face` 确认五个图标来自该字体；
+- 为不带内置主题的 Linux/GTK Ghostty 增加 `Catppuccin Mocha` 主题文件，安装器部署到 `~/.config/ghostty/themes`；
+- `tests/theme-assets-smoke.sh`、`tests/macos-offline-installer-safety-smoke.sh` 通过；Ubuntu 24.04 离线 Docker 测试通过，断言四个 Meslo TTF 安装；
+- 覆盖 macOS 与 Ubuntu 24.04；Windows 安装器仍未实现，未纳入本次验证。
 
 ## 4. Neovim 插件与预览测试
 

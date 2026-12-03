@@ -708,7 +708,7 @@ chsh -s "$(command -v zsh)"
 
 ### 9.7 Prompt 图标显示成方块
 
-终端没有选中 Meslo Nerd Font。字体安装后，仍需在 iTerm2/Terminal/GNOME Terminal/Kitty 等的 profile 里手动选择字体；详见 `shell/terminal/README.md`。
+终端没有选中 dev_env 安装的 `MesloLGS Nerd Font`。字体安装后，仍需在 iTerm2/Terminal/GNOME Terminal/Kitty 等的 profile 里手动选择字体；详见 `shell/terminal/README.md`。
 
 ## 10. tmux、shell 与主题
 
